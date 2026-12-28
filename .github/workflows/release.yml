@@ -60,17 +60,15 @@ jobs:
           targets: ${{ matrix.target }}
 
       - name: Install frontend dependencies
-        working-directory: fixpilot
         run: npm ci
 
       - name: Typecheck and test frontend
-        working-directory: fixpilot
         run: |
           npm run typecheck
           npm test
 
       - name: Test Rust backend
-        working-directory: fixpilot/src-tauri
+        working-directory: src-tauri
         run: cargo test
 
       - name: Build installers
@@ -78,7 +76,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          projectPath: fixpilot
           tagName: ${{ github.ref_name }}
           releaseName: "FixPilot ${{ github.ref_name }}"
           releaseBody: "Standalone desktop installers for Windows, Linux and macOS. Local-first diagnostics; no account needed."
