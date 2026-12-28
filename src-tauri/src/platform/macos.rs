@@ -118,15 +118,17 @@ pub fn parse_battery_ioreg(text: &str) -> Option<BatteryInfo> {
 
 /// Parse `pmset -g batt`, for example: "… 85%; discharging; 4:12 remaining present: true".
 pub fn parse_pmset_batt(text: &str) -> (Option<f32>, Option<String>, Option<u32>) {
-    let line = text.lines().find(|l| l.contains('%') || l.contains("Battery"));
+    // The first line is the power source title ("Now drawing from 'Battery Power'");
+    // the battery line is the one that has a percentage.
+    let line = text.lines().find(|l| l.contains('%'));
     let Some(line) = line else { return (None, None, None) };
     let pct = line.split('%').next().and_then(|p| p.rsplit(|c: char| !c.is_ascii_digit()).find(|s| !s.is_empty())).and_then(|s| s.parse::<f32>().ok());
     let parts: Vec<&str> = line.split(';').map(|s| s.trim()).collect();
     let status = parts.get(1).map(|s| s.to_string());
     let time = parts.get(2).and_then(|s| {
         let mut it = s.split(':');
-        let h: u32 = it.next()?.trim().parse().ok()?;
-        let m: u32 = it.next()?.trim().parse().ok()?;
+        let h: u32 = leading_number(it.next()?)?;
+        let m: u32 = leading_number(it.next()?)?;
         if h == 0 && m == 0 {
             None
         } else {
@@ -136,13 +138,20 @@ pub fn parse_pmset_batt(text: &str) -> (Option<f32>, Option<String>, Option<u32>
     (pct, status, time)
 }
 
+/// Parse the leading digits of a field, so "12 remaining present: true" gives 12.
+fn leading_number(s: &str) -> Option<u32> {
+    let digits: String = s.trim_start().chars().take_while(|c| c.is_ascii_digit()).collect();
+    digits.parse().ok()
+}
+
 /// Parse `pmset -g therm` for thermal or CPU speed limits below 100.
+/// CPU_Available_CPUs is a CPU count, not a limit, so it is ignored.
 pub fn parse_pmset_therm(text: &str) -> Option<u32> {
     let mut limit: Option<u32> = None;
     for line in text.lines() {
         let Some((k, v)) = line.split_once('=') else { continue };
         let key = k.trim().to_lowercase();
-        if key.contains("cpu_speed_limit") || key.contains("cpu_available") {
+        if key.contains("cpu_speed_limit") || key.contains("cpu_scheduler_limit") {
             if let Ok(n) = v.trim().parse::<u32>() {
                 limit = Some(limit.map_or(n, |l| l.min(n)));
             }
