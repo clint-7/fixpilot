@@ -11,6 +11,25 @@ FixPilot is a standalone, local-first desktop application for computer hardware 
 
 Built with **Tauri 2**, **Rust**, **React**, **TypeScript** and **Tailwind CSS**, with separate native diagnostic modules for Windows, Linux and macOS.
 
+![FixPilot Overview page](docs/overview.png)
+
+*The Overview page with live CPU and memory graphs. The preview below animates a few seconds of live monitoring:*
+
+![FixPilot Overview animation](docs/overview.gif)
+
+## Download FixPilot 1.0.0
+
+All installers are on the [v1.0.0 release page](https://github.com/clint-7/fixpilot/releases/tag/v1.0.0).
+
+| Platform | Installer |
+| --- | --- |
+| Windows 10/11 (x64) | [FixPilot_1.0.0_x64-setup.exe](https://github.com/clint-7/fixpilot/releases/download/v1.0.0/FixPilot_1.0.0_x64-setup.exe) (recommended) or [.msi](https://github.com/clint-7/fixpilot/releases/download/v1.0.0/FixPilot_1.0.0_x64_en-US.msi) |
+| Ubuntu, Linux Mint, Fedora | [.deb](https://github.com/clint-7/fixpilot/releases/download/v1.0.0/FixPilot_1.0.0_amd64.deb), [.rpm](https://github.com/clint-7/fixpilot/releases/download/v1.0.0/FixPilot-1.0.0-1.x86_64.rpm) or [AppImage](https://github.com/clint-7/fixpilot/releases/download/v1.0.0/FixPilot_1.0.0_amd64.AppImage) |
+| macOS 13+ (Apple silicon) | [FixPilot_1.0.0_aarch64.dmg](https://github.com/clint-7/fixpilot/releases/download/v1.0.0/FixPilot_1.0.0_aarch64.dmg) |
+| macOS 13+ (Intel) | [FixPilot_1.0.0_x64.dmg](https://github.com/clint-7/fixpilot/releases/download/v1.0.0/FixPilot_1.0.0_x64.dmg) |
+
+The installers are not code-signed. Windows SmartScreen and macOS Gatekeeper may ask you to confirm that you trust the file.
+
 ---
 
 ## 1. What FixPilot does
