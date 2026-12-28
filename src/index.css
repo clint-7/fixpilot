@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 240 244 249;
+  --surface: 255 255 255;
+  --raised: 248 250 252;
+  --line: 222 230 240;
+  --ink: 15 23 42;
+  --muted: 92 108 130;
+  --accent: 13 148 136;
+  --accent-ink: 255 255 255;
+  --ok: 22 163 74;
+  --warn: 202 106 6;
+  --danger: 220 38 38;
+  --info: 37 99 235;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 7 11 19;
+  --surface: 15 21 33;
+  --raised: 21 30 46;
+  --line: 35 47 68;
+  --ink: 228 234 244;
+  --muted: 146 162 186;
+  --accent: 45 212 191;
+  --accent-ink: 3 20 24;
+  --ok: 74 222 128;
+  --warn: 251 191 36;
+  --danger: 248 113 113;
+  --info: 96 165 250;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--line)) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 999px;
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes fp-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fp-fade {
+  animation: fp-fade 0.18s ease-out;
+}
+
+@keyframes fp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fp-spin {
+  animation: fp-spin 0.9s linear infinite;
+}
+
+@keyframes fp-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.fp-pulse-dot {
+  animation: fp-pulse-dot 1.8s ease-in-out infinite;
+}
